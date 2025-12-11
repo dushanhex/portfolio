@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dushan Aluvihare - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #667eea;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.5rem 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .experience-card, .education-card {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .experience-card:hover, .education-card:hover {
+            transform: translateX(10px);
+        }
+
+        .experience-card h3, .education-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card h4, .education-card h4 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .experience-card ul, .education-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-card li, .education-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+
+        .experience-card li:before, .education-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .contact-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item span {
+            font-size: 2rem;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 400px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Dushan Aluvihare</div>
+            <ul class="nav-links">
+                <li><a href="#about"><b>About</b></a></li>
+                <li><a href="#gallery"><b>Gallery</b></a></li>
+                <li><a href="#experience"><b>Experience</b></a></li>
+                <li><a href="#education"><b>Education</b></a></li>
+                <li><a href="#contact"><b>Contact</b></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Dushan Aluvihare</h1>
+        <p><b>Student Leader | Banking Professional | Public Speaker</b></p>
+        <a href="#contact" class="cta-button">Get In Touch</a>
+    </div>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Hello! I'm Dushan</h3>
+                 <b><p>I'm an undergraduate at the University of Sri Jayewardenepura with a strong background in leadership, finance, and public speaking. Currently serving in multiple leadership roles including Vice President of J'PURA Voice Club and Treasurer of the Student's Union.</p>
+                <p>With professional experience as a Banking Officer at Seylan Bank PLC and extensive involvement in student organizations, I bring a unique blend of corporate and academic experience to everything I do.</p></b>
+                
+                <div class="info-grid">
+                    <span class="info-label">Email:</span>
+                    <span><i>aluviharedushan@gmail.com</i></span>
+                    <span class="info-label">Phone:</span>
+                    <span><i>076 9239484</i></span>
+                    <span class="info-label">Location:</span>
+                    <span><i>Colombo, Sri Lanka</i></span>
+                    <span class="info-label">Date of Birth:</span>
+                    <span><i>June 15, 2001</i></span>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="images/image3.jpg" alt="Dushan Aluvihare">
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="background: white;">
+        <h2>Gallery</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="images/image1.jpg" alt="Professional Portrait">
+            </div>
+            <div class="gallery-item">
+                <img src="images/image2.jpg" alt="Speaking at Allusion '25">
+            </div>
+            <div class="gallery-item">
+                <img src="images/image3.jpg" alt="Presenting at Event">
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        
+        <div class="experience-card">
+            <h3>University Leadership Roles</h3>
+            <h4>University of Sri Jayewardenepura | Present</h4>
+            <ul>
+                <li><b>Vice President</b> - J'PURA Voice Club (Official Media and Broadcasting Unit)</li>
+                <li><b>Treasurer</b>- Student's Union, Faculty of Applied Sciences</li>
+                <li><b>Financial Head</b> - Statistics Society</li>
+                <li><b>Member</b> - Japura Flames (2023 - Present)</li>
+            </ul>
+        </div>
+        <div class="experience-card">
+            <h3>Former Banking Officer</h3>
+            <h4>Seylan Bank PLC, Dambulla Branch | Sept 2022 - May 2023</h4>
+            <p>Permanent Employee (Staff No: 11018)</p>
+            <p>Resigned after university selection to pursue higher education.</p>
+        </div>
+
+        <div class="experience-card">
+            <h3>School Leadership Roles</h3>
+            <h4>Ranabima Royal College | 2012 - 2020</h4>
+            <ul>
+                <li><b>Secretary</b> - Aviation & Aeronautical Space Science Society (2019-2020)</li>
+                <li><b>Event Coordinator</b>- Science Society (2019-2020)</li>
+                <li><b>Divisional Head</b>- English Announcing (2019-2020)</li>
+                <li><b>Broadcasting Division Member</b> (2012-2020)</li>
+                <li><b>Astronomical & Space Science Society Member</b> (2012-2020)</li>
+                <li><b>Wildlife Society Member (2012-2020)</b></li>
+                <li><b>Cricket Team</b> - A Team (2016-2017)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="education" style="background: white;">
+        <h2>Education</h2>
+        
+        <div class="education-card">
+            <h3>University of Sri Jayewardenepura</h3>
+            <h4>Undergraduate Student | Present</h4>
+            <p>Currently pursuing higher education with active involvement in student organizations and leadership roles.</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Ranabima Royal College</h3>
+            <h4>Secondary Education | Completed 2020</h4>
+            <ul>
+                <li><b>Advanced Level: B and 2C's with Z-score of 1.15</b></li>
+                <li><b>Ordinary Level: 8A's and 1B</b></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-content">
+            <p><b>Feel free to reach out for collaborations, opportunities, or just to connect!</b></p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:aluviharedushan@gmail.com">aluviharedushan@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <a href="tel:+94769239484">076 9239484</a>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Colombo, Sri Lanka</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Dushan Aluvihare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
